@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Периферія — редизайн аналітичного блоку</title>
+<meta name="claude:search" content="Інтерактивний прототип редизайну аналітичного блоку SaaS-платформи для маркетплейсу: загальна оцінка категорії «Периферія» та шість карток ключових показників за 28 днів. Два варіанти перемикаються вгорі: стриманий світлий і сучасний яскравий з радарною діаграмою, круговою шкалою та видом списком. Схоже на дашборд аналітики товарної категорії.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+a{color:#2B4ACB}a:hover{color:#1E3699}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","cv11"}
+.hero{grid-template-columns:minmax(0,1fr) 380px}
+.hero-r{border-left:1px solid #ECECE9}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lnk:hover{text-decoration:underline}
+.tbtn:hover{color:#14171A}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero-r{border-left:0;border-top:1px solid #ECECE9}}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+
+
+
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.v2bg{background-color:#F2F3F7;background-image:radial-gradient(rgba(14,17,22,0.08) 1px,transparent 1px);background-size:22px 22px}
+.v2card{transition:border-color .2s,transform .2s,box-shadow .2s}
+.v2card:hover{transform:translateY(-2px);box-shadow:0 12px 32px -12px rgba(91,61,245,0.35)}
+.lnk2:hover{background:#4527E0 !important}
+.hero2{grid-template-columns:minmax(0,1fr) 220px 300px}
+.cards2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lrow{grid-template-columns:200px 150px minmax(0,1.1fr) minmax(0,1.2fr) 190px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,61,245,.55)}70%{box-shadow:0 0 0 7px rgba(91,61,245,0)}100%{box-shadow:0 0 0 0 rgba(91,61,245,0)}}
+.live{animation:pulse 2s infinite}
+@media (max-width:1100px){.hero2{grid-template-columns:minmax(0,1fr) 220px}.radar{display:none}.cards2{grid-template-columns:repeat(2,minmax(0,1fr))}.lrow{grid-template-columns:minmax(0,1fr) 150px}}
+@media (max-width:700px){.hero2{grid-template-columns:minmax(0,1fr)}.cards2{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-v1">
+<div style="font-family: Inter, system-ui, sans-serif; color: #14171A; padding: 28px 24px 40px; box-sizing: border-box">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Варіанти дизайну" style="align-self: flex-start; display: inline-flex; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 10px">
+<a href="#v1" aria-current="page" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 7px; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #14171A; text-decoration: none">Варіант 1</a>
+<a href="#v2" style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 7px; font-size: 13px; font-weight: 500; color: #4A5057; text-decoration: none">Варіант 2</a>
+</nav>
+<section class="hero" style="display: grid; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 16px; overflow: hidden">
+<div style="padding: 24px 32px 26px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<nav aria-label="Навігація за категоріями" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px">
+<a class="lnk" href="#" style="color: #5B6168; text-decoration: none">Спорт і захоплення</a><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#A3A8AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+<a class="lnk" href="#" style="color: #5B6168; text-decoration: none">Фітнес і тренажери</a><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#A3A8AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+<span aria-current="page" style="color: #14171A; font-weight: 500">Периферія</span>
+</nav>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em">Периферія</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6B7178">Стан категорії</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #22262B; max-width: 680px">Приріст відгуків і збережень високий. Концентрація продавців невелика.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; color: #5B6168">
+<span>Найсильніше: <b style="font-weight: 600; color: #14171A">{{best.name}}</b> <span class="num" style="color: #14171A">· {{best.score}}</span></span>
+<span>Потребує уваги: <b style="font-weight: 600; color: #14171A">{{worst.name}}</b> <span class="num" style="color: #14171A">· {{worst.score}}</span></span>
+</div>
+</div>
+<div class="hero-r" style="padding: 24px 32px 26px; background: #FBFBFA; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #5B6168">Загальна оцінка</span>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 4px"><span class="num" style="font-size: 60px; line-height: 1; font-weight: 600; letter-spacing: -0.04em">76</span><span class="num" style="font-size: 16px; color: #6B7178">/100</span></div>
+<span style="font-size: 14px; font-weight: 600; color: {{accent}}">Сприятлива</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; height: 14px">
+<div style="position: absolute; left: 0; right: 0; top: 4px; height: 6px; display: flex; gap: 3px">
+<div style="flex: 40; border-radius: 3px; background: #E4E4E1"></div>
+<div style="flex: 30; border-radius: 3px; background: #E4E4E1"></div>
+<div style="flex: 30; border-radius: 3px; background: #DFE5FA; overflow: hidden"><div style="height: 100%; width: 20%; background: {{accent}}"></div></div>
+</div>
+<div style="position: absolute; top: 0; width: 3px; height: 14px; border-radius: 2px; background: #14171A; left: calc(76% - 1px)"></div>
+</div>
+<div style="display: flex; font-size: 12px; color: #6B7178">
+<span style="flex: 40">Складна</span><span style="flex: 30">Помірна</span><span style="flex: 30; color: #14171A; font-weight: 600">Сприятлива</span>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 6px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em">Ключові показники</h2>
+<button title="Оцінки розраховано на основі даних за останні 28 днів" aria-label="Як розраховуються показники" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: none; border: 0; border-radius: 8px; color: #6B7178; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></button>
+</div>
+<div style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 8px; font-size: 13px; color: #3A3F45"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg><span style="font-weight: 500">Останні 28 днів</span><span class="num" style="color: #6B7178">10 лис – 7 гру</span></div>
+</div>
+<div class="cards" style="display: grid; gap: 14px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<article style="background: #FFFFFF; border: 1px solid #E7E7E4; border-radius: 14px; padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #14171A">{{c.name}}</h3>
+<div style="display: flex; align-items: baseline; gap: 2px"><span class="num" style="font-size: 26px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: #14171A">{{c.score}}</span><span class="num" style="font-size: 12px; color: #6B7178">/100</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; height: 4px; border-radius: 2px; background: #EDEDEA; overflow: hidden"><div style="height: 100%; border-radius: 2px; width: {{c.score}}%; background: {{c.barColor}}"></div></div>
+<span style="font-size: 12px; color: #5B6168; white-space: nowrap">{{c.band}}</span>
+</div>
+</div>
+<sc-if value="{{c.hasRange}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 2px">
+<div style="position: relative; height: 18px">
+<div style="position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: #DFE5FA"></div>
+<div style="position: absolute; top: 2px; width: 2px; height: 14px; border-radius: 1px; background: #14171A; left: {{c.avgPct}}%"></div>
+<div style="position: absolute; left: 0; top: 5px; width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF; border: 2px solid {{accent}}; box-sizing: border-box"></div>
+<div style="position: absolute; right: 0; top: 5px; width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF; border: 2px solid {{accent}}; box-sizing: border-box"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #6B7178">Мінімальна</span><span class="num" style="font-size: 15px; font-weight: 600; color: #14171A">{{c.rMin}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; align-items: center"><span style="font-size: 12px; color: #6B7178">Середня</span><span class="num" style="font-size: 15px; font-weight: 600; color: #14171A">{{c.rAvg}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 12px; color: #6B7178">Максимальна</span><span class="num" style="font-size: 15px; font-weight: 600; color: #14171A">{{c.rMax}}</span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{c.hasMetrics}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 10px">
+<sc-for list="{{c.shown}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 12px; line-height: 1.35; color: #6B7178">{{m.l}}</span><span class="num" style="font-size: 15px; font-weight: 600; color: #14171A">{{m.v}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{c.hasMore}}" hint-placeholder-val="{{false}}">
+<button class="tbtn" onClick="{{c.toggleMore}}" aria-expanded="{{c.isOpen}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; background: none; border: 0; font-family: inherit; font-size: 13px; font-weight: 500; color: #4A5057; cursor: pointer">{{c.moreLabel}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{c.chevRot}}deg); transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg></button>
+</sc-if>
+</div>
+</sc-if>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EFEFEC; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #353A40; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: {{c.clamp}}">{{c.text}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 4px">
+<sc-if value="{{c.canClamp}}" hint-placeholder-val="{{false}}"><button class="tbtn" onClick="{{c.toggleText}}" style="min-height: 28px; padding: 0; background: none; border: 0; font-family: inherit; font-size: 13px; font-weight: 500; color: #4A5057; cursor: pointer">{{c.textBtn}}</button></sc-if>
+<sc-if value="{{c.hasLink}}" hint-placeholder-val="{{true}}"><a class="lnk" href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 13px; font-weight: 500; color: {{accent}}; text-decoration: none">{{c.link}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+</div>
+</div>
+</template>
+<template id="tpl-v2">
+<div class="v2bg" style="font-family: Manrope, system-ui, sans-serif; color: #0E1116; padding: 24px 24px 48px; box-sizing: border-box; min-height: 100vh">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Варіанти дизайну" style="align-self: flex-start; display: inline-flex; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E5E7EC; border-radius: 999px">
+<a href="#v1" style="display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #4B5361; text-decoration: none">Варіант 1</a>
+<a href="#v2" aria-current="page" style="display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #FFFFFF; background: #5B3DF5; text-decoration: none">Варіант 2</a>
+</nav>
+<section class="hero2" style="display: grid; gap: 0; background: #FFFFFF; border: 1px solid #E5E7EC; border-radius: 22px; overflow: hidden">
+<div style="padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<nav aria-label="Навігація за категоріями" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px">
+<a href="#" style="color: #4B5361; text-decoration: none">Спорт і захоплення</a><span aria-hidden="true" style="color: #A0A6B0">/</span>
+<a href="#" style="color: #4B5361; text-decoration: none">Фітнес і тренажери</a><span aria-hidden="true" style="color: #A0A6B0">/</span>
+<span aria-current="page" style="color: #0E1116; font-weight: 600">Периферія</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Периферія</h1>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: #C6F46A; border: 1px solid #B4E255; font-size: 12px; font-weight: 700; color: #0E1116"><span class="live" style="width: 7px; height: 7px; border-radius: 4px; background: #5B3DF5"></span>Дані за 28 днів</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E6672">// Стан категорії</span>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500; color: #1F242C; max-width: 620px">Приріст відгуків і збережень високий. Концентрація продавців невелика.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 560px">
+<div style="padding: 12px 14px; border-radius: 12px; background: #F6F7FA; border: 1px solid #ECEEF2; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5E6672">Найсильніше</span><span style="font-size: 14px; font-weight: 700">{{best.name}} <span class="mono" style="color: #5B3DF5">{{best.score}}</span></span></div>
+<div style="padding: 12px 14px; border-radius: 12px; background: #F6F7FA; border: 1px solid #ECEEF2; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5E6672">Потребує уваги</span><span style="font-size: 14px; font-weight: 700">{{worst.name}} <span class="mono" style="color: #D14A00">{{worst.score}}</span></span></div>
+</div>
+</div>
+<div style="padding: 26px 20px; background: #5B3DF5; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+<span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.82)">Загальна оцінка</span>
+<div style="position: relative; width: 176px; height: 176px">
+<svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="Загальна оцінка 76 зі 100" style="transform: rotate(-90deg)">
+<circle cx="88" cy="88" r="76" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="12"></circle>
+<circle cx="88" cy="88" r="76" fill="none" stroke="#C6F46A" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{gDash}} 478" style="transition: stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span class="mono" style="font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -0.04em">76</span>
+<span class="mono" style="font-size: 12px; color: rgba(255,255,255,0.82)">/ 100</span>
+</div>
+</div>
+<span style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 999px; background: #C6F46A; color: #0E1116; font-size: 12px; font-weight: 700">Сприятлива категорія</span>
+</div>
+<div class="radar" style="padding: 22px 20px 18px; border-left: 1px solid #ECEEF2; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="mono" style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E6672">Профіль категорії</span><span class="mono" style="font-size: 11px; color: #5E6672">{{hoverLabel}}</span></div>
+<div style="position: relative; width: 260px; height: 230px; margin: 0 auto">
+<svg width="260" height="230" viewBox="0 0 260 230" aria-hidden="true" style="position: absolute; inset: 0">
+<polygon points="{{r100}}" fill="none" stroke="#DADDE4"></polygon>
+<polygon points="{{r75}}" fill="none" stroke="#ECEEF2"></polygon>
+<polygon points="{{r50}}" fill="none" stroke="#ECEEF2"></polygon>
+<polygon points="{{r25}}" fill="none" stroke="#ECEEF2"></polygon>
+<path d="{{axesD}}" stroke="#ECEEF2"></path>
+<g style="transform-origin: 130px 115px; transform: scale({{rScale}}); transition: transform 1s cubic-bezier(.2,.8,.2,1)">
+<polygon points="{{dataPoly}}" fill="rgba(91,61,245,0.14)" stroke="#5B3DF5" stroke-width="1.5" stroke-linejoin="round"></polygon>
+</g>
+</svg>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="6">
+<div style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: {{d.size}}px; height: {{d.size}}px; transform: translate(-50%, -50%); border-radius: 50%; background: {{d.bg}}; border: 2px solid #FFFFFF; transition: all .2s"></div>
+<div style="position: absolute; left: {{d.lx}}px; top: {{d.ly}}px; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: {{d.lc}}; transition: color .2s">{{d.name}}</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">Ключові показники</h2>
+<span class="mono" style="font-size: 12px; color: #5E6672">за останні 28 днів · 10.11 – 07.12</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button onClick="{{toggleSort}}" aria-pressed="{{sortPressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{sortBg}}; color: {{sortFg}}; border: 1px solid #E5E7EC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"></path></svg>За оцінкою</button>
+<div role="group" aria-label="Вигляд" style="display: inline-flex; gap: 2px; padding: 3px; background: #FFFFFF; border: 1px solid #E5E7EC; border-radius: 11px">
+<button onClick="{{setGrid}}" aria-pressed="{{gridPressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{gridBg}}; color: {{gridFg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>Картки</button>
+<button onClick="{{setList}}" aria-pressed="{{listPressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{listBg}}; color: {{listFg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>Список</button>
+</div>
+</div>
+</div>
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
+<div class="cards2" style="display: grid; gap: 14px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<article class="v2card" onMouseEnter="{{c.enter}}" onMouseLeave="{{leave}}" style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #0E1116">{{c.name}}</h3>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid #E5E7EC; font-size: 12px; font-weight: 600; color: #3D4450"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{c.col}}"></span>{{c.band}}</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 3px"><span class="mono" style="font-size: 40px; line-height: 0.9; font-weight: 600; letter-spacing: -0.04em; color: {{c.numCol}}">{{c.score}}</span><span class="mono" style="font-size: 12px; color: #5E6672">/100</span></div>
+<div style="flex: 1; display: flex; gap: 3px; padding-bottom: 4px">
+<sc-for list="{{c.ticks}}" as="t" hint-placeholder-count="20"><div style="flex: 1; height: 14px; border-radius: 2px; background: {{t.bg}}; transition: background .4s"></div></sc-for>
+</div>
+</div>
+<sc-if value="{{c.hasRange}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: #F6F7FA; border: 1px solid #ECEEF2">
+<div style="position: relative; height: 22px">
+<div style="position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #C6F46A, #5B3DF5)"></div>
+<div style="position: absolute; top: 0; left: {{c.avgPct}}%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center"><div style="width: 12px; height: 12px; margin-top: 5px; border-radius: 6px; background: #FFFFFF; border: 3px solid #0E1116; box-sizing: border-box; box-shadow: 0 0 0 4px rgba(14,17,22,0.08)"></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #5E6672">Мін.</span><span class="mono" style="font-size: 14px; font-weight: 600">{{c.rMin}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; align-items: center"><span style="font-size: 11px; color: #5E6672">Середня</span><span class="mono" style="font-size: 14px; font-weight: 600">{{c.rAvg}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 11px; color: #5E6672">Макс.</span><span class="mono" style="font-size: 14px; font-weight: 600">{{c.rMax}}</span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{c.hasMetrics}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{c.shown}}" as="m" hint-placeholder-count="4">
+<div style="padding: 9px 12px; border-radius: 10px; background: #F6F7FA; border: 1px solid #ECEEF2; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 11.5px; line-height: 1.3; color: #5E6672">{{m.l}}</span><span class="mono" style="font-size: 15px; font-weight: 600; color: #0E1116">{{m.v}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{c.hasMore}}" hint-placeholder-val="{{false}}">
+<button onClick="{{c.toggleMore}}" aria-expanded="{{c.isOpen}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; background: none; border: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #3D4450; cursor: pointer">{{c.moreLabel}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{c.chevRot}}deg); transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg></button>
+</sc-if>
+</div>
+</sc-if>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B3DF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg><p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #3D4450; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: {{c.clamp}}">{{c.text}}</p></div>
+<sc-if value="{{c.hasLink}}" hint-placeholder-val="{{true}}"><a class="lnk2" href="#" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 10px; background: #5B3DF5; border: 1px solid #5B3DF5; font-size: 13px; font-weight: 600; color: #FFFFFF; text-decoration: none; transition: background .2s">{{c.link}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EC; border-radius: 20px; overflow: hidden">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<div class="lrow" onMouseEnter="{{c.enter}}" onMouseLeave="{{leave}}" style="display: grid; align-items: center; column-gap: 24px; row-gap: 8px; padding: 16px 22px; border-top: 1px solid #ECEEF2; background: {{c.rowBg}}; transition: background .2s">
+<div style="display: flex; align-items: baseline; gap: 12px; min-width: 0"><span class="mono" style="font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: {{c.numCol}}">{{c.score}}</span><span style="font-size: 15px; font-weight: 700">{{c.name}}</span></div>
+<div style="display: flex; gap: 2px"><sc-for list="{{c.ticks}}" as="t" hint-placeholder-count="20"><div style="flex: 1; height: 12px; border-radius: 2px; background: {{t.bg}}"></div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: #5E6672"><sc-for list="{{c.flat}}" as="m" hint-placeholder-count="3"><span>{{m.l}} <span class="mono" style="color: #0E1116; font-weight: 600">{{m.v}}</span></span></sc-for></div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3D4450">{{c.text}}</p>
+<div style="min-width: 150px; display: flex; justify-content: flex-end"><sc-if value="{{c.hasLink}}" hint-placeholder-val="{{true}}"><a class="lnk2" href="#" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 9px; background: #5B3DF5; border: 1px solid #5B3DF5; font-size: 12.5px; font-weight: 600; color: #FFFFFF; text-decoration: none; white-space: nowrap">{{c.link}} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</div>
+</div>
+</template>
+<script>
+{
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p) { const n = typeof p === 'function' ? p(this.state) : p; let ch = false;
+    for (const k in n) if (this.state[k] !== n[k]) ch = true;
+    if (!ch) return; this.state = Object.assign({}, this.state, n); if (this._update) this._update(); }
+}
+const V1 = (function () { 
+const INIT_OPEN = {};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: INIT_OPEN, txt: {} }; }
+  build(data, accent) {
+    const st = this.state || {}; const open = st.open || {}; const txt = st.txt || {};
+    const LIMIT = 4;
+    const band = (s) => s >= 80 ? 'Сильний' : s >= 70 ? 'Добрий' : s >= 60 ? 'Помірний' : 'Слабкий';
+    const fmt = (n) => n.toLocaleString('uk-UA') + ' ₴';
+    return data.map((c) => {
+      const all = c.metrics || []; const isOpen = !!open[c.id]; const extra = all.length - LIMIT;
+      const long = (c.text || '').length > 120; const tOpen = !!txt[c.id];
+      const r = c.range;
+      return Object.assign({}, c, {
+        barColor: c.score >= 70 ? accent : '#B45309', band: band(c.score),
+        shown: isOpen ? all : all.slice(0, LIMIT), hasMetrics: all.length > 0, hasMore: extra > 0, isOpen: isOpen ? 'true' : 'false',
+        moreLabel: isOpen ? 'Згорнути' : 'Показати ще ' + extra, chevRot: isOpen ? 180 : 0,
+        toggleMore: () => this.setState({ open: Object.assign({}, open, { [c.id]: !isOpen }) }),
+        hasRange: !!r, avgPct: r ? Math.round((r.avg - r.min) / (r.max - r.min) * 1000) / 10 : 0,
+        rMin: r ? fmt(r.min) : '', rAvg: r ? fmt(r.avg) : '', rMax: r ? fmt(r.max) : '',
+        canClamp: long, clamp: long && !tOpen ? 3 : 'none', textBtn: tOpen ? 'Згорнути' : 'Читати повністю',
+        toggleText: () => this.setState({ txt: Object.assign({}, txt, { [c.id]: !tOpen }) }),
+        hasLink: !!c.link
+      });
+    });
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? '#2B4ACB';
+    const data = [
+      { id: 'reviews', name: 'Відгуки', score: 82, metrics: [{ l: 'Середня кількість', v: '346' }, { l: 'Середній приріст', v: '+28' }], text: 'Товар на 2-й позиції має лише 3 відгуки.', link: 'Переглянути товар' },
+      { id: 'fav', name: 'Обране', score: 76, metrics: [{ l: 'Середня кількість', v: '1 240' }, { l: 'Середній приріст', v: '+58' }], text: 'Товар на 30-й позиції отримав більше нових збережень, ніж будь-який товар топ-10.', link: 'Переглянути товар' },
+      { id: 'price', name: 'Ціни', score: 74, range: { min: 890, avg: 1850, max: 3200 }, metrics: [], text: '2 товари топ-10 подешевшали на 21–25% за 28 днів.', link: 'Переглянути 2 товари' },
+      { id: 'comp', name: 'Конкуренція', score: 88, metrics: [{ l: 'Rozetka', v: '2' }, { l: 'Інші продавці', v: '8' }, { l: 'Продавці з 2+ товарами', v: '2' }, { l: 'Макс. на продавця', v: '2' }], text: 'Позиції розподілені між багатьма продавцями.' },
+      { id: 'top', name: 'Топ продажі', score: 70, metrics: [{ l: 'У топ-10', v: '7' }, { l: 'Поза топ-10', v: '3' }, { l: 'Середня кількість', v: '6,4' }, { l: 'Середній час', v: '12 днів' }], text: '3 товари утримують плашку вже 14–21 днів поспіль.', link: 'Переглянути 3 товари' },
+      { id: 'pos', name: 'Позиції', score: 62, metrics: [{ l: 'На початку періоду', v: '7' }, { l: 'Безперервно', v: '5' }, { l: 'Нові товари', v: '5' }, { l: 'Макс. підйом', v: '↑ 6' }, { l: 'Макс. падіння', v: '↓ 5' }], text: 'Товар піднявся з 28-ї позиції до 5-ї за 28 днів.', link: 'Переглянути товар' }
+    ];
+    const sorted = data.slice().sort((a, b) => b.score - a.score);
+    return { accent: accent, cards: this.build(data, accent), best: sorted[0], worst: sorted[sorted.length - 1] };
+  }
+}
+
+  ; return Component; })();
+const V2 = (function () { 
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 'grid', sort: false, hover: null, open: {}, m: false }; }
+  componentDidMount() { this._t = setTimeout(() => this.setState({ m: true }), 80); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const LIME = '#5B3DF5', AMBER = '#FF6B1A', OFF = '#ECEDF2';
+    const st = this.state || {}; const open = st.open || {}; const hov = st.hover; const m = !!st.m;
+    const data = [
+      { id: 'reviews', name: 'Відгуки', score: 82, metrics: [{ l: 'Середня кількість', v: '346' }, { l: 'Середній приріст', v: '+28' }], text: 'Товар на 2-й позиції має лише 3 відгуки.', link: 'Переглянути товар' },
+      { id: 'fav', name: 'Обране', score: 76, metrics: [{ l: 'Середня кількість', v: '1 240' }, { l: 'Середній приріст', v: '+58' }], text: 'Товар на 30-й позиції отримав більше нових збережень, ніж будь-який товар топ-10.', link: 'Переглянути товар' },
+      { id: 'price', name: 'Ціни', score: 74, range: { min: 890, avg: 1850, max: 3200 }, metrics: [], text: '2 товари топ-10 подешевшали на 21–25% за 28 днів.', link: 'Переглянути 2 товари' },
+      { id: 'comp', name: 'Конкуренція', score: 88, metrics: [{ l: 'Rozetka', v: '2' }, { l: 'Інші продавці', v: '8' }, { l: 'Продавці з 2+ товарами', v: '2' }, { l: 'Макс. на продавця', v: '2' }], text: 'Позиції розподілені між багатьма продавцями.' },
+      { id: 'top', name: 'Топ продажі', score: 70, metrics: [{ l: 'У топ-10', v: '7' }, { l: 'Поза топ-10', v: '3' }, { l: 'Середня кількість', v: '6,4' }, { l: 'Середній час', v: '12 днів' }], text: '3 товари утримують плашку вже 14–21 днів поспіль.', link: 'Переглянути 3 товари' },
+      { id: 'pos', name: 'Позиції', score: 62, metrics: [{ l: 'На початку періоду', v: '7' }, { l: 'Безперервно', v: '5' }, { l: 'Нові товари', v: '5' }, { l: 'Макс. підйом', v: '↑ 6' }, { l: 'Макс. падіння', v: '↓ 5' }], text: 'Товар піднявся з 28-ї позиції до 5-ї за 28 днів.', link: 'Переглянути товар' }
+    ];
+    const band = (s) => s >= 80 ? 'Сильний' : s >= 70 ? 'Добрий' : s >= 60 ? 'Помірний' : 'Слабкий';
+    const fmt = (n) => n.toLocaleString('uk-UA') + ' ₴';
+    const leave = () => this.setState({ hover: null });
+    const build = (c) => {
+      const all = c.metrics || []; const isOpen = !!open[c.id]; const extra = all.length - 4; const r = c.range;
+      const col = c.score >= 70 ? LIME : AMBER; const on = m ? Math.round(c.score / 5) : 0;
+      return Object.assign({}, c, {
+        col: col, numCol: c.score >= 70 ? '#0E1116' : '#D14A00', band: band(c.score),
+        ticks: Array.from({ length: 20 }, (_, i) => ({ bg: i < on ? col : OFF })),
+        border: hov === c.id ? '#5B3DF5' : '#E5E7EC',
+        rowBg: hov === c.id ? '#F4F1FF' : 'transparent',
+        enter: () => this.setState({ hover: c.id }),
+        shown: isOpen ? all : all.slice(0, 4), hasMetrics: all.length > 0, hasMore: extra > 0, isOpen: isOpen ? 'true' : 'false',
+        moreLabel: isOpen ? 'Згорнути' : 'Показати ще ' + extra, chevRot: isOpen ? 180 : 0,
+        toggleMore: () => this.setState({ open: Object.assign({}, open, { [c.id]: !isOpen }) }),
+        flat: r ? [{ l: 'Мін.', v: fmt(r.min) }, { l: 'Сер.', v: fmt(r.avg) }, { l: 'Макс.', v: fmt(r.max) }] : all,
+        hasRange: !!r, avgPct: r ? Math.round((r.avg - r.min) / (r.max - r.min) * 1000) / 10 : 0,
+        rMin: r ? fmt(r.min) : '', rAvg: r ? fmt(r.avg) : '', rMax: r ? fmt(r.max) : '',
+        clamp: (c.text || '').length > 140 ? 3 : 'none', hasLink: !!c.link
+      });
+    };
+    const built = data.map(build);
+    const cards = st.sort ? built.slice().sort((a, b) => b.score - a.score) : built;
+    const sorted = data.slice().sort((a, b) => b.score - a.score);
+    const cx = 130, cy = 115, R = 80, n = data.length;
+    const pt = (i, v) => { const a = (-90 + i * 360 / n) * Math.PI / 180; return [cx + R * v * Math.cos(a), cy + R * v * Math.sin(a)]; };
+    const poly = (v) => data.map((_, i) => pt(i, v).map((x) => x.toFixed(1)).join(',')).join(' ');
+    const dataPoly = data.map((d, i) => pt(i, d.score / 100).map((x) => x.toFixed(1)).join(',')).join(' ');
+    const axesD = data.map((_, i) => { const p = pt(i, 1); return 'M' + cx + ' ' + cy + 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+    const dots = data.map((d, i) => { const p = pt(i, m ? d.score / 100 : 0); const l = pt(i, 1.27); const a = hov === d.id;
+      return { x: p[0], y: p[1], lx: l[0], ly: l[1], name: d.name, size: a ? 12 : 8, bg: a ? '#0E1116' : (d.score >= 70 ? LIME : AMBER), lc: a ? '#0E1116' : '#5E6672' }; });
+    const h = data.find((d) => d.id === hov);
+    const seg = (on) => ({ bg: on ? '#0E1116' : 'transparent', fg: on ? '#FFFFFF' : '#4B5361' });
+    const g = seg(st.view !== 'list'), l = seg(st.view === 'list'), s = seg(!!st.sort);
+    return {
+      best: sorted[0], worst: sorted[sorted.length - 1], cards: cards, leave: leave,
+      gDash: m ? (477.5 * 0.76).toFixed(1) : 0, rScale: m ? 1 : 0.2,
+      r100: poly(1), r75: poly(0.75), r50: poly(0.5), r25: poly(0.25), axesD: axesD, dataPoly: dataPoly, dots: dots,
+      hoverLabel: h ? h.name + ' · ' + h.score : 'наведіть на картку',
+      isGrid: st.view !== 'list', isList: st.view === 'list',
+      setGrid: () => this.setState({ view: 'grid' }), setList: () => this.setState({ view: 'list' }),
+      toggleSort: () => this.setState({ sort: !st.sort }),
+      gridBg: g.bg, gridFg: g.fg, listBg: l.bg, listFg: l.fg, sortBg: s.bg, sortFg: s.fg,
+      gridPressed: st.view !== 'list' ? 'true' : 'false', listPressed: st.view === 'list' ? 'true' : 'false', sortPressed: st.sort ? 'true' : 'false'
+    };
+  }
+}
+
+  ; return Component; })();
+
+const look = (scope, path) => {
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v;
+};
+const interp = (str, scope) => str.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return v == null ? '' : String(v); });
+const whole = /^\s*\{\{([^}]+)\}\}\s*$/;
+
+function render(node, scope, out) {
+  if (node.nodeType === 3) { out.push(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-for') {
+    const list = look(scope, node.getAttribute('list').replace(/[{}]/g, '')) || [];
+    const as = node.getAttribute('as');
+    list.forEach((it, i) => { const sc = Object.create(scope); sc[as] = it; sc.$index = i; for (const c of node.childNodes) render(c, sc, out); });
+    return;
+  }
+  if (tag === 'sc-if') {
+    if (look(scope, node.getAttribute('value').replace(/[{}]/g, ''))) for (const c of node.childNodes) render(c, scope, out);
+    return;
+  }
+  const el = node.cloneNode(false);
+  el.__h = {};
+  for (const a of Array.from(node.attributes)) {
+    const n = a.name;
+    if (n.startsWith('hint-')) { el.removeAttribute(n); continue; }
+    const m = a.value.match(whole);
+    if (n.startsWith('on')) { el.removeAttribute(n); if (m) el.__h[n.slice(2)] = look(scope, m[1]); continue; }
+    if (a.value.indexOf('{{') >= 0) el.setAttribute(n, interp(a.value, scope));
+  }
+  const kids = []; for (const c of node.childNodes) render(c, scope, kids);
+  for (const k of kids) el.appendChild(k);
+  out.push(el);
+}
+
+function bindAll(el) {
+  if (el.nodeType !== 1) return;
+  el.__b = el.__b || {};
+  for (const t in el.__h) if (!el.__b[t]) { el.__b[t] = true; el.addEventListener(t, (e) => { const f = el.__h[t]; if (typeof f === 'function') { if (t === 'click' && el.tagName === 'A' && el.getAttribute('href') === '#') e.preventDefault(); f(e); } }); }
+  for (const c of el.childNodes) bindAll(c);
+}
+
+function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { bindAll(b); a.replaceWith(b); return; }
+  if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  for (const at of Array.from(a.attributes)) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  for (const at of Array.from(b.attributes)) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  a.__h = b.__h; bindAll(a);
+  morphKids(a, Array.from(b.childNodes));
+}
+function morphKids(parent, next) {
+  const cur = Array.from(parent.childNodes);
+  next.forEach((n, i) => { if (cur[i]) morph(cur[i], n); else { bindAll(n); parent.appendChild(n); } });
+  for (let i = next.length; i < cur.length; i++) cur[i].remove();
+}
+
+const app = document.getElementById('app');
+const VARS = { v1: { C: V1, tpl: 'tpl-v1', bg: '#F4F4F2' }, v2: { C: V2, tpl: 'tpl-v2', bg: '#F2F3F7' } };
+let inst = null, curKey = null;
+function mount(key) {
+  if (key === curKey) return; curKey = key;
+  if (inst && inst.componentWillUnmount) inst.componentWillUnmount();
+  const cfg = VARS[key]; const tpl = document.getElementById(cfg.tpl).content;
+  document.body.style.background = cfg.bg;
+  inst = new cfg.C({});
+  const draw = () => { const out = []; const sc = inst.renderVals(); for (const c of tpl.childNodes) render(c, sc, out); morphKids(app, out); };
+  app.innerHTML = ''; draw(); inst._update = draw;
+  window.scrollTo(0, 0);
+  if (inst.componentDidMount) inst.componentDidMount();
+}
+const route = () => mount(location.hash === '#v2' ? 'v2' : 'v1');
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
